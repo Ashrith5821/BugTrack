@@ -26,6 +26,7 @@ BugTrack is a web-based application developed to report, track, update, and mana
 - Added status options: Open, In Progress, and Fixed.
 - Set default priority to Medium.
 - Set default status to Open.
+- Set the assigned developer default to Unassigned.
 - Added automatic creation and update timestamps.
 
 **Outcome:** Created a structured database model for storing bug reports.
@@ -41,7 +42,7 @@ BugTrack is a web-based application developed to report, track, update, and mana
 
 **Work Completed:**
 - Created an Express server on port 5000.
-- Connected the backend to MongoDB Atlas using Mongoose.
+- Connected the backend to MongoDB using Mongoose.
 - Configured CORS and JSON request handling.
 - Created REST API routes for bug management.
 - Implemented CRUD operations:
@@ -50,6 +51,11 @@ BugTrack is a web-based application developed to report, track, update, and mana
   - Update bugs using PUT.
   - Delete bugs using DELETE.
 - Mounted the bug routes at `/api/bugs`.
+- Retrieved all bugs in newest-first order using the `createdAt` timestamp.
+- Added `404` responses for bug IDs that do not match an existing record.
+- Added Mongoose schema validation for required fields and allowed priority and status values.
+- Enabled update validation with `runValidators: true`.
+- Added JSON error responses for validation failures, invalid IDs, missing records, and database errors.
 
 **API Endpoints:**
 
@@ -78,11 +84,14 @@ BugTrack is a web-based application developed to report, track, update, and mana
 - Developed a form to add and edit bugs.
 - Added fields for title, description, priority, status, and assigned developer.
 - Created a table to display bug records.
-- Added search functionality to find bugs by title.
+- Added case-insensitive search functionality to find bugs by title.
 - Added Edit and Delete buttons.
+- Added a Cancel Edit action to restore the new-bug form.
+- Added a browser confirmation prompt before deleting a bug.
 - Created dashboard cards to display total bugs and bug status counts.
 - Designed the interface using CSS.
 - Added loading, empty, and error displays.
+- Added responsive styles for tablet and mobile screen sizes.
 
 **Outcome:** Developed a user-friendly interface to manage and track software bugs.
 
@@ -99,6 +108,7 @@ BugTrack is a web-based application developed to report, track, update, and mana
 **Work Completed:**
 - Integrated Axios for HTTP communication.
 - Connected the frontend to `http://localhost:5000/api/bugs`.
+- Implemented the Axios calls directly in `frontend/src/App.jsx`; there is no separate API service module or separate Axios configuration file.
 - Used GET requests to retrieve bug records.
 - Used POST requests to create bug reports.
 - Used PUT requests to update bug information.
@@ -131,11 +141,13 @@ The following tests were performed using the application in the browser:
 
 **Outcome:** The main bug management features were manually tested in the browser and their expected behavior was verified.
 
+These tests were performed by the user. Test logs and screenshots are not stored in this repository, so there are no repository artifacts that provide automated verification or execution records for the manual test results.
+
 ## 3. Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| MongoDB Atlas | Database storage |
+| MongoDB | Database storage |
 | Express.js | Backend API development |
 | React.js | Frontend development |
 | Node.js | Server-side JavaScript |
@@ -143,7 +155,6 @@ The following tests were performed using the application in the browser:
 | Axios | Frontend-backend communication |
 | HTML and CSS | Structure and styling |
 | Git and GitHub | Version control |
-| CodeZero AI IDE | Development activity analysis and documentation |
 
 ## 4. Conclusion
 
